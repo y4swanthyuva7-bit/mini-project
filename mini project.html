@@ -1,0 +1,952 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaTech - Startup Landing Page</title>
+
+<style>
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8faff;
+    color: #20243a;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section {
+    padding: 85px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    text-align: center;
+    color: #777;
+    margin-bottom: 45px;
+    line-height: 1.7;
+}
+
+/* NAVIGATION BAR */
+
+header {
+    background: white;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #6246ea;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #6246ea;
+}
+
+.nav-button {
+    background: #6246ea;
+    color: white;
+    padding: 12px 23px;
+    border-radius: 7px;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg,#e9e8ff,#f5f8ff);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.hero-text h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero-text h1 span {
+    color: #6246ea;
+}
+
+.hero-text p {
+    color: #666;
+    line-height: 1.8;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: #6246ea;
+    color: white;
+    padding: 15px 28px;
+    border-radius: 8px;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: #4630bd;
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border: 1px solid #6246ea;
+    border-radius: 8px;
+    color: #6246ea;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+/* TRUST SECTION */
+
+.trust {
+    text-align: center;
+    padding: 45px 0;
+    background: white;
+}
+
+.trust h3 {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.trust-logos {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 25px;
+    font-size: 23px;
+    font-weight: bold;
+    color: #999;
+}
+
+/* ABOUT SECTION */
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-content img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.about-text h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: #777;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.about-list {
+    line-height: 2.5;
+    list-style: none;
+}
+
+.about-list li::before {
+    content: "✓ ";
+    color: #6246ea;
+    font-weight: bold;
+}
+
+/* SERVICES SECTION */
+
+.services {
+    background: white;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: #f8f8ff;
+    padding: 35px 25px;
+    border-radius: 14px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.service-card .icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #777;
+    line-height: 1.7;
+}
+
+/* SHOWCASE SECTION */
+
+.showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.showcase-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.showcase-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.showcase-card div {
+    padding: 23px;
+}
+
+.showcase-card h3 {
+    margin-bottom: 12px;
+}
+
+.showcase-card p {
+    color: #777;
+    line-height: 1.7;
+}
+
+/* STATISTICS */
+
+.stats {
+    background: #6246ea;
+    color: white;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    text-align: center;
+    gap: 20px;
+}
+
+.stat h2 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.stat p {
+    color: #e0dcff;
+}
+
+/* TESTIMONIALS */
+
+.testimonials {
+    background: white;
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.testimonial-card {
+    padding: 30px;
+    background: #f8f8ff;
+    border-radius: 15px;
+}
+
+.testimonial-card p {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.testimonial-card h4 {
+    color: #6246ea;
+}
+
+/* PRICING */
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.price-card {
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+}
+
+.price-card h3 {
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 38px;
+    color: #6246ea;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.price-card p {
+    line-height: 2.5;
+    color: #777;
+}
+
+.price-card a {
+    display: block;
+    background: #6246ea;
+    color: white;
+    padding: 13px;
+    margin-top: 20px;
+    border-radius: 7px;
+}
+
+/* FAQ */
+
+.faq {
+    background: white;
+}
+
+.faq-item {
+    max-width: 800px;
+    margin: 15px auto;
+    padding: 22px;
+    background: #f8f8ff;
+    border-radius: 10px;
+}
+
+.faq-item h3 {
+    margin-bottom: 10px;
+}
+
+.faq-item p {
+    color: #777;
+    line-height: 1.7;
+}
+
+/* CONTACT SECTION */
+
+.contact {
+    text-align: center;
+    background: linear-gradient(120deg,#6246ea,#8b70ff);
+    color: white;
+}
+
+.contact h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.contact-btn {
+    display: inline-block;
+    background: white;
+    color: #6246ea;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: #17172b;
+    color: white;
+    padding: 55px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+footer h3 {
+    margin-bottom: 20px;
+    color: #a99aff;
+}
+
+footer p, footer li {
+    color: #bbb;
+    line-height: 2;
+}
+
+footer ul {
+    list-style: none;
+}
+
+.copyright {
+    border-top: 1px solid #39394b;
+    padding-top: 20px;
+    text-align: center;
+    color: #aaa;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 900px) {
+
+    .hero-content,
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-text h1 {
+        font-size: 42px;
+    }
+
+    .service-grid,
+    .showcase-grid,
+    .testimonial-grid,
+    .pricing-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero-text h1 {
+        font-size: 36px;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    .service-grid,
+    .showcase-grid,
+    .testimonial-grid,
+    .pricing-grid,
+    .stats-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+<div class="container">
+<nav>
+<div class="logo">NovaTech.</div>
+
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#showcase">Projects</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<a href="#contact" class="nav-button">Get Started</a>
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="container hero-content">
+
+<div class="hero-text">
+<h1>Build Your Future With <span>Smart Technology</span></h1>
+
+<p>
+NovaTech is a modern technology startup helping businesses
+grow with innovative digital solutions, creative designs
+and powerful technology.
+</p>
+
+<a href="#services" class="primary-btn">Explore Services</a>
+<a href="#about" class="secondary-btn">Learn More</a>
+</div>
+
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="Modern startup office">
+</div>
+
+</div>
+</section>
+
+<!-- TRUST -->
+
+<div class="trust">
+<div class="container">
+<h3>Trusted by innovative teams</h3>
+
+<div class="trust-logos">
+<span>Google</span>
+<span>Microsoft</span>
+<span>Adobe</span>
+<span>Spotify</span>
+<span>Amazon</span>
+</div>
+</div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container about-content">
+
+<img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Startup team working">
+
+<div class="about-text">
+<h2>Who We Are</h2>
+
+<p>
+We are a creative technology startup focused on
+building digital experiences that make business
+simpler, smarter and more successful.
+</p>
+
+<p>
+Our team combines creativity, technology and
+innovation to deliver solutions for the future.
+</p>
+
+<ul class="about-list">
+<li>Creative and innovative solutions</li>
+<li>Professional development team</li>
+<li>Modern technology and tools</li>
+<li>Customer-focused approach</li>
+</ul>
+
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+<div class="container">
+
+<h2 class="section-title">Our Services</h2>
+
+<p class="section-description">
+We provide powerful digital services to help your business grow.
+</p>
+
+<div class="service-grid">
+
+<div class="service-card">
+<div class="icon">💻</div>
+<h3>Web Development</h3>
+<p>We create modern, responsive and professional websites for businesses.</p>
+</div>
+
+<div class="service-card">
+<div class="icon">🤖</div>
+<h3>Artificial Intelligence</h3>
+<p>Smart AI solutions that help improve productivity and business operations.</p>
+</div>
+
+<div class="service-card">
+<div class="icon">📱</div>
+<h3>App Development</h3>
+<p>Build powerful mobile applications with beautiful user experiences.</p>
+</div>
+
+<div class="service-card">
+<div class="icon">🎨</div>
+<h3>UI/UX Design</h3>
+<p>Creative and user-friendly designs for modern digital products.</p>
+</div>
+
+<div class="service-card">
+<div class="icon">☁️</div>
+<h3>Cloud Solutions</h3>
+<p>Reliable cloud technology to manage and scale your business.</p>
+</div>
+
+<div class="service-card">
+<div class="icon">🔐</div>
+<h3>Cyber Security</h3>
+<p>Improve digital security and protect important business information.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROJECT SHOWCASE -->
+
+<section id="showcase">
+<div class="container">
+
+<h2 class="section-title">Our Latest Projects</h2>
+
+<p class="section-description">
+Explore some of our creative digital solutions.
+</p>
+
+<div class="showcase-grid">
+
+<div class="showcase-card">
+<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=85" alt="Analytics dashboard">
+<div>
+<h3>Business Analytics</h3>
+<p>A modern dashboard to understand business performance and growth.</p>
+</div>
+</div>
+
+<div class="showcase-card">
+<img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=85" alt="Mobile application">
+<div>
+<h3>Mobile Application</h3>
+<p>A simple and attractive mobile experience for modern customers.</p>
+</div>
+</div>
+
+<div class="showcase-card">
+<img src="https://images.unsplash.com/photo-1559028006-448665bd7c7f?auto=format&fit=crop&w=800&q=85" alt="Website design">
+<div>
+<h3>Website Design</h3>
+<p>A professional website design created for digital businesses.</p>
+</div>
+</div>
+
+<div class="showcase-card">
+<img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=85" alt="Robotics technology">
+<div>
+<h3>AI Innovation</h3>
+<p>Exploring intelligent technology for smarter digital solutions.</p>
+</div>
+</div>
+
+<div class="showcase-card">
+<img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=85" alt="Team collaboration">
+<div>
+<h3>Team Collaboration</h3>
+<p>Helping teams work together through digital technology.</p>
+</div>
+</div>
+
+<div class="showcase-card">
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=85" alt="Technology workspace">
+<div>
+<h3>Digital Workspace</h3>
+<p>Building modern digital environments for productive teams.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- STATISTICS -->
+
+<section class="stats">
+<div class="container stats-grid">
+
+<div class="stat">
+<h2>50+</h2>
+<p>Projects Completed</p>
+</div>
+
+<div class="stat">
+<h2>30+</h2>
+<p>Happy Clients</p>
+</div>
+
+<div class="stat">
+<h2>15+</h2>
+<p>Team Members</p>
+</div>
+
+<div class="stat">
+<h2>5+</h2>
+<p>Years Experience</p>
+</div>
+
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="testimonials">
+<div class="container">
+
+<h2 class="section-title">What People Say</h2>
+
+<p class="section-description">
+Our customers share their experiences with NovaTech.
+</p>
+
+<div class="testimonial-grid">
+
+<div class="testimonial-card">
+<p>"NovaTech helped us create a professional website.
+The design and experience were excellent."</p>
+<h4>Rahul Sharma</h4>
+<small>Business Owner</small>
+</div>
+
+<div class="testimonial-card">
+<p>"Their creative ideas and modern technology
+made our digital project much better."</p>
+<h4>Priya Reddy</h4>
+<small>Startup Founder</small>
+</div>
+
+<div class="testimonial-card">
+<p>"A great team with a strong focus on quality,
+innovation and customer satisfaction."</p>
+<h4>Arjun Kumar</h4>
+<small>Project Manager</small>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+
+<section id="pricing">
+<div class="container">
+
+<h2 class="section-title">Our Pricing Plans</h2>
+
+<p class="section-description">
+Choose a suitable plan for your business.
+</p>
+
+<div class="pricing-grid">
+
+<div class="price-card">
+<h3>Basic Plan</h3>
+<div class="price">₹999</div>
+<p>Basic Website</p>
+<p>Responsive Design</p>
+<p>Email Support</p>
+<p>Basic Features</p>
+<a href="#contact">Choose Plan</a>
+</div>
+
+<div class="price-card">
+<h3>Standard Plan</h3>
+<div class="price">₹2499</div>
+<p>Professional Website</p>
+<p>Responsive Design</p>
+<p>Priority Support</p>
+<p>Advanced Features</p>
+<a href="#contact">Choose Plan</a>
+</div>
+
+<div class="price-card">
+<h3>Premium Plan</h3>
+<div class="price">₹4999</div>
+<p>Custom Website</p>
+<p>Premium Design</p>
+<p>24/7 Support</p>
+<p>All Features</p>
+<a href="#contact">Choose Plan</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+
+<section class="faq">
+<div class="container">
+
+<h2 class="section-title">Frequently Asked Questions</h2>
+
+<div class="faq-item">
+<h3>1. What is NovaTech?</h3>
+<p>NovaTech is a fictional technology startup that provides digital services.</p>
+</div>
+
+<div class="faq-item">
+<h3>2. What services do you provide?</h3>
+<p>We provide web development, AI, app development, UI/UX design and more.</p>
+</div>
+
+<div class="faq-item">
+<h3>3. Can I get a custom website?</h3>
+<p>Yes, our example business offers customized website solutions.</p>
+</div>
+
+<div class="faq-item">
+<h3>4. How can I contact your team?</h3>
+<p>You can contact us through the contact section of this website.</p>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+<div class="container">
+
+<h2>Ready to Build Something Amazing?</h2>
+
+<p>
+Let's work together and transform your ideas
+into powerful digital experiences.
+</p>
+
+<a href="mailto:hello@novatech.example" class="contact-btn">
+Contact Us Today
+</a>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+<h3>NovaTech.</h3>
+<p>
+Innovating the future with smart technology,
+creative solutions and digital experiences.
+</p>
+</div>
+
+<div>
+<h3>Quick Links</h3>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#showcase">Projects</a></li>
+</ul>
+</div>
+
+<div>
+<h3>Contact Info</h3>
+<ul>
+<li>Email: hello@novatech.example</li>
+<li>Phone: +91 98765 43210</li>
+<li>Location: India</li>
+</ul>
+</div>
+
+</div>
+
+<div class="copyright">
+<p>© 2026 NovaTech. All Rights Reserved.</p>
+</div>
+
+</div>
+</footer>
+
+</body>
+</html>
+
